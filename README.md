@@ -14,6 +14,7 @@ ClipShield is a hackathon project, not a certified security product. Detection i
 - **Public source repository:** [github.com/TommLawrence/clip-shield](https://github.com/TommLawrence/clip-shield)
 - **Hackathon:** [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/)
 - **On-device testing:** [Judge and developer test guide](./docs/ON_DEVICE_TESTING.md)
+- **Inference test runs:** [Recorded results and pending checks](./docs/INFERENCE_TEST_RUNS.md)
 - **Development workflow:** [How the Base44, Firebase, local checkout, and public repository fit together](./docs/DEVELOPMENT_WORKFLOW.md)
 
 The live workspace is open to visitors during the judging period. Access is temporary and may be removed after judging.
@@ -124,7 +125,7 @@ npx base44 build
 ## Verification status
 
 - **Hosted cloud path:** verified on the published Base44 site. App Check reported the Enterprise provider active, the site key loaded, and debug mode inactive; a cloud inference returned IN_CLOUD.
-- **On-device path:** not yet verified on a qualifying device. Follow the test guide and confirm the response inspector reports ON_DEVICE.
+- **Hosted on-device path:** verified on 30 Nov 2026 with Chrome desktop 158.0.8127.89. A completed `ONLY_ON_DEVICE` request reported `ON_DEVICE` with fallback `No`. See the [inference test run log](./docs/INFERENCE_TEST_RUNS.md) and screenshots. This run used the hosted app; a local checkout run has not been recorded.
 
 ## Hackathon disclosure
 

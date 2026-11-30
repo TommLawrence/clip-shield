@@ -6,7 +6,7 @@ This note explains how ClipShield was scaffolded, developed, tested, and made av
 
 ClipShield began from Base44's TanStack Start starter. The application is a JavaScript/React project, hosted by Base44 on its Cloudflare Workers runtime. Firebase AI Logic is the inference layer: `src/lib/hybrid-ai.js` imports `getGenerativeModel` from `firebase/ai`, creates hybrid models, and calls `generateContent`. Firebase App Check is initialized in `src/lib/firebase.js` with `ReCaptchaEnterpriseProvider`.
 
-The app provides four inference modes. It sanitizes and reviews text in the browser before inference, and the routing inspector shows the route reported by Firebase AI Logic. Cloud inference has been verified on the published site. On-device Gemini Nano remains a separate hardware-dependent check; a cloud result must not be described as an on-device result.
+The app provides four inference modes. It sanitizes and reviews text in the browser before inference, and the routing inspector shows the route reported by Firebase AI Logic. Cloud inference has been verified on the published site. On 30 Nov 2026, an `ONLY_ON_DEVICE` request through the hosted site also completed with source `ON_DEVICE` and fallback `No` on Chrome desktop 158.0.8127.89. This records a hardware-dependent on-device pass in the hosted app; it is not evidence of a local checkout run. See the [inference test log](./INFERENCE_TEST_RUNS.md) and the [on-device test guide](./ON_DEVICE_TESTING.md).
 
 ## How the development pieces fit together
 
@@ -39,4 +39,4 @@ npx base44 build
 
 The submission-period work includes ClipShield's privacy workflow, deterministic redaction and exposure scoring, synthetic workplace scenarios, Firebase AI Logic hybrid routing and visible route reporting, the workspace experience, automated checks, and judge-facing documentation. The project uses Base44's TanStack Start starter and the open-source dependencies declared in `package.json`. The hackathon submission description should separately summarize this work and explain the value ClipShield adds, as required by the contest rules.
 
-The hosted cloud route has been verified. The on-device route is not claimed as verified until it has completed successfully on a qualifying device. This distinction is reflected in the README and the test guide.
+The hosted cloud route and one hosted on-device local-only run have been verified. The test log records the browser, route fields, latency, and evidence, and identifies device class and App Check state as uncaptured for that run. Repeat the test on each device whose capability is being claimed. A local checkout run has not been recorded.
